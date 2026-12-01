@@ -1,0 +1,8 @@
+{
+  "_README": "TEACHER: the ONLY place to fill in the fiddle links (see NOTES.md prep checklist). Paste each address, e.g. jsfiddle.net/k3x9ab2q/0 (with or without https://). Empty = slides and notes show 老師課前填入. rescue3 is also the finished game the teacher plays on slide 2; lowjump is the 跳太低 version for slide 2.",
+  "starter": "https://jsfiddle.net/0mfohtbj/",
+  "rescue1": "https://jsfiddle.net/m1dLjvx4/",
+  "rescue2": "https://jsfiddle.net/9jhp2snd/",
+  "rescue3": "https://jsfiddle.net/ywmqn0h1/",
+  "lowjump": "https://jsfiddle.net/45wvkzo9/"
+}

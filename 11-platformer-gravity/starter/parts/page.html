@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跳跳平台</title>
+  <style>
+/* ===== CSS 窗格 ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #10182b;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+#game {
+  position: relative;
+  width: min(100%, 680px);
+  background: #17243a;
+  border: 3px solid #344968;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px #0008;
+  user-select: none;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #10233c, #1e4260);
+}
+.brand { font-size: 22px; font-weight: 900; color: #ffd43b; }
+.stat { font-weight: bold; color: #c8d8ef; }
+.stat b { color: #ffe45e; font-size: 20px; }
+
+/* 遊戲畫面：640 × 360 的畫布，由 JavaScript 畫 */
+#screen {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 12px auto 6px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #8fd3ff;
+}
+
+/* 訊息列：「掉下去了」「拿到金幣」等 */
+#message {
+  min-height: 30px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffe45e;
+}
+
+/* 螢幕按鈕：按住就一直走（滑鼠也能玩，不用先點遊戲視窗） */
+#pad {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+#pad button {
+  width: 70px;
+  height: 50px;
+  font-size: 24px;
+  color: white;
+  background: #2d4570;
+  border: 2px solid #5c7fb8;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: none;
+}
+#pad button:active { background: #3f63a0; }
+#btnJump { width: 110px; margin-left: 30px; }
+
+/* 開始、勝利、失敗畫面 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  background: #0b1222f0;
+}
+.overlay h1 { margin: 0; font-size: 44px; }
+.overlay p { margin: 0; font-size: 20px; color: #c8d8ef; }
+#startScreen h1 { color: #74c0fc; }
+#winScreen h1 { color: #ffa94d; }
+#loseScreen h1 { color: #ff6b6b; }
+
+.overlay button {
+  margin-top: 12px;
+  padding: 12px 34px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #10182b;
+  background: linear-gradient(#fff36b, #ffc940);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #c08a00;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<!-- ===== HTML 窗格 ===== -->
+<div id="game">
+  <div class="topbar">
+    <span class="brand">🐸 跳跳平台</span>
+    <span class="stat">第 <b id="levelNum">1</b> / <b id="levelTotal">2</b> 關</span>
+    <span class="stat">🪙 <b id="score">0</b></span>
+    <span class="stat">❤️ <b id="hearts">3</b></span>
+    <span class="stat">⏱ <b id="time">60</b></span>
+  </div>
+
+  <canvas id="screen" width="640" height="360"></canvas>
+  <div id="message"></div>
+
+  <div id="pad">
+    <button id="btnLeft">◀</button>
+    <button id="btnRight">▶</button>
+    <button id="btnJump">⤴ 跳</button>
+  </div>
+
+  <div id="startScreen" class="overlay">
+    <h1>🐸 跳跳平台</h1>
+    <p>◀ ▶ 走路，⤴ 跳（鍵盤：← → 和 ↑ 或空白鍵）</p>
+    <p>吃 🪙，走到 🏁 就過關！</p>
+    <button id="startBtn">▶ 開始</button>
+  </div>
+
+  <div id="winScreen" class="overlay hidden">
+    <h1>🏆 過關了！</h1>
+    <p id="winText">你拿到了旗子！</p>
+    <button class="againBtn">↻ 再玩一次</button>
+  </div>
+
+  <div id="loseScreen" class="overlay hidden">
+    <h1>😵 失敗了</h1>
+    <p id="loseText">再試一次吧！</p>
+    <button class="againBtn">↻ 再玩一次</button>
+  </div>
+</div>
+
+  <script>
+/* ===== JavaScript 窗格 ===== */
+/*JS*/
+  </script>
+</body>
+</html>
