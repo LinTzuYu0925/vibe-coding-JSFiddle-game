@@ -205,8 +205,9 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
 - AI focus: describe how it should feel (「跳太低」「掉太快」「好難控制」) and let the AI change the numbers;
   then find the numbers with `Ctrl+F` and say what each one does.
 - Starter: side view, a player who falls onto the floor and walks left/right; platforms drawn but not solid.
-- STEPs: ① jump only when standing on the ground, tune the gravity and jump numbers ② coins with a score
-  ③ reaching the flag opens level 2, with one enemy.
+- STEPs: ① jump only when standing on the ground, tune the gravity and jump numbers ② solid platforms, holes cost a heart
+  ③ reaching the flag opens level 2, with one enemy. (Changed 2026-12-01 with the author: coins already work in the starter,
+  so the hardest physics, platform collision, sits in the middle STEP.)
 - Hardest physics of the course: the middle STEP gets the most time and the strongest rescue fiddle.
 - Own version: double jump, a moving platform, a spike that costs a life.
 - Goals: 改 gravity and jump numbers and 說出 what changed; 做出 coins and a second level; 修好 one bug with the bug sentence.
