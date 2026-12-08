@@ -220,6 +220,10 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
   Add file → Create new file (`<game>.html`), paste, Commit changes ② Settings → Pages → branch `main` → Save;
   open `<user>.github.io/<repo>/<game>.html` ③ a partner plays from the link and checks the four words + 完整遊戲;
   fix one thing in the fiddle, merge again, commit again.
+- Changed 2026-12-08 with the author: the file is `index.html` (Visit site opens the game, no URL typing), so the link is
+  `<user>.github.io/<repo>/`; students play on their own **iPad** (iPads can't run JSFiddle well: page 2 opens the old fiddle
+  on the iPad, then 「JSFiddle 遊戲 vs HTML 遊戲」 = 廚房 vs 便當); links reach the iPad through Classroom; a fill-in design card
+  for the chosen game. Class 17 updates the same `index.html` with ✏️ Edit.
 - Submission: Pages link + fiddle link.
 - Every Pages screen shown click by click with real screenshots (`technical-research-fact-checking`).
 - Goals: 做出 a game link anyone can open; 測試 it on another laptop; 說出 the difference between a fiddle link and a Pages link.
