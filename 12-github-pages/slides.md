@@ -924,7 +924,7 @@ hostOnly: true
   <div class="big yellow">點點工廠 🏭</div>
   <div style="font-size:1.2rem;line-height:1.7;margin-top:.4rem">
     🎮 新遊戲：越點越多、越買越快<br>
-    ⏱ 3 分鐘內賺到 1000 金幣<br>
+    ⏱ 3 分鐘內存到 5000 金幣<br>
     🤖 要學：用<b>試玩的數字</b>請 AI 調難度<br>
     <span class="small">「我 1 分鐘就贏了」比「調難一點」更清楚</span>
   </div>

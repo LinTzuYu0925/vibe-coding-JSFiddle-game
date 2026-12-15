@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>點點工廠</title>
+  <style>
+/* ===== CSS 窗格 ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: #10182b;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+#game {
+  position: relative;
+  width: min(100%, 640px);
+  background: #17243a;
+  border: 3px solid #344968;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px #0008;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #10233c, #1e4260);
+}
+.brand { font-size: 21px; font-weight: 900; color: #ffd43b; }
+.stat { font-weight: bold; color: #c8d8ef; }
+.stat b { color: #ffe45e; font-size: 22px; }
+
+/* 目標進度條：金幣離目標還有多遠 */
+#goalBar {
+  position: relative;
+  height: 22px;
+  margin: 8px 14px 0;
+  background: #0d1626;
+  border: 2px solid #344968;
+  border-radius: 999px;
+  overflow: hidden;
+}
+#goalFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffc940, #fff36b);
+  transition: width .2s;
+}
+#goalText {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 18px;
+  color: #10182b;
+  text-shadow: 0 0 3px #fff;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 8px 14px 4px;
+}
+
+/* 左邊：大金幣 */
+#field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+  background: radial-gradient(circle, #24406a, #17243a 70%);
+  border-radius: 12px;
+}
+#coinBtn {
+  width: 124px;
+  height: 124px;
+  font-size: 80px;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .06s;
+}
+#coinBtn:active { transform: scale(.9); }
+.rate { font-size: 15px; color: #c8d8ef; text-align: center; line-height: 1.5; }
+.rate b { color: #ffe45e; }
+
+/* 跳出來的「+3」 */
+.plus {
+  position: absolute;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffe45e;
+  pointer-events: none;
+  animation: floatUp .8s ease-out forwards;
+}
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-60px); }
+}
+
+/* 右邊：商店 */
+.shop { display: flex; flex-direction: column; gap: 8px; }
+.shop h2 { margin: 0; font-size: 17px; color: #74c0fc; }
+.item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  text-align: left;
+  color: white;
+  background: #2d4570;
+  border: 2px solid #5c7fb8;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.item .icon { grid-row: span 2; font-size: 34px; text-align: center; }
+.item .name { font-size: 17px; font-weight: 900; }
+.item .info { font-size: 13px; color: #c8d8ef; }
+.item .price { color: #ffe45e; font-weight: 900; }
+.item.cant { opacity: .45; }          /* 錢不夠：變灰 */
+.item.locked { cursor: default; background: #1d2b44; border-style: dashed; opacity: .6; }
+
+/* SPRITES START：像素圖（由 scripts/make-sprites.mjs 產生，不用手改） */
+:root {
+  --worker-walk-a: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAUCAYAAACAl21KAAAAnUlEQVR42mNgwAGkpbX+I2MGUgFM4/8r1iiYJAOxGYDNQKINerCCgTLD0MOFECZo2Ncjc3BiksIJlwFUMYgsF92clYPVEJA4SWmK7ADGSAJVUhD8eQEGm/h0BNOIwyCiDIMFND6DiApweD4j4DWivXcylAEnJin6rfNv48RkG4SNT7JBME3YxIgyKNteHoyRDYKJIYuTlKpxpXR0fQDsAJw0/CbGjwAAAABJRU5ErkJggg==);
+  --worker-walk-b: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAUCAYAAACAl21KAAAAnklEQVR42mNgwAGkpbX+I2MGUgFM4/8r1iiYJAOxGYDNQKINerCCgTLD0MOFECZo2Ncjc3BiksIJlwFUMYgsF92clYPVEJA4SWmK7ADGSAJVUhD8eQEGm/h0BNOIwyCiDIMFND6DiApweD4j4DWivXcylAEnJin6rfNv48REuwabJlziRBmErhifHFaDsu3lwRibQTA5bPJEF6+EUjkAPzOdk5t6uVQAAAAASUVORK5CYII=);
+  --worker-up: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAUCAYAAACAl21KAAAAu0lEQVR42mNgwAGkpbX+I2MGUgFM4/8r1igY2UCClmAzAJuBV24/RsEYhsEMerCCAa9BXVMXww0BsbEaRApekKb9H28YfT0yBydGtp0sg2DiFBtElotuzsrBaghIHGYQXkOICXSiXANPAlVSEPx5AQabKBehGILDIJhheLMNMQZhC3Tc+YyA14jKxCBFJ0MZcGKiSwKQQuv82zgx2QZh45NsEHL5Q5ZB2fbyYIxsEEwMWZykVI0rpaPrAwDBHc+K4cEQFQAAAABJRU5ErkJggg==);
+  --worker-down: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAUCAYAAACAl21KAAAAvUlEQVR42mNgwAGkpbX+I2MGUgFM4/8r1iiYJAOxGYDNQKINerCCgTLD0MOFECZo2Ncjc3BiksIJlwFUMYgsF92clYPVEJA4SWmK7ADGSAJVUhD8eQEGm/h0BNOIwyCYYXgNJMYg5EBfkKb9H38+I+A1ZNfgNexkKANOjM1LWA0DKbTOv40Toxt05fbj/yBM0CBsfJjarqmLwYaAaLwGwTThEoMZgDUGQYLZ9vJgjKwJJoYsTlKqxpXS0fUBAEfJvGlpzRd0AAAAAElFTkSuQmCC);
+  --press-up: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAb0lEQVR42mNggAJpaa3/pGAGdAAS7Jq6mCiM14Artx/jxUQZ8MDQEIxhmv5fsQZjog0g2wXIGNkwmCaCgRiVUvQfm2uQbQWpoY8BuOKeoAEg+sEKBnjIwzBIDFkNXgPwYaK8gA+MGkArAwimczzqAJLBUDozfiyxAAAAAElFTkSuQmCC);
+  --press-down: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAcElEQVR42mNggAJpaa3/pGAGdAAS7Jq6mCiM14Artx/jxUQZ8MDQEIxhmv5fsQZjog0g2wXIGNkwmCaCgRiVUvQfm2uQbQWpGTWASANwJV+CBoDoBysY4IkHhkFiyGrwGoAPE+UFfGCQGkAwneNRBwBGtX5g8yWBsgAAAABJRU5ErkJggg==);
+  --furnace-on: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAUCAYAAACJfM0wAAAAnElEQVR42mNgoABIS2v9R8YM1AIgw6JSisCY6gZ3TV0MxjgNRvcWsRjZYKyGgwTneFnBcZ6+KgoflxgyxmkwSCMlmKCLiXUtutjAuZhQmOISJ9rFhFIEWS6GJf7/k7T//79iDaGR2LBMQbKLQXwUQ0E0MnuS9n9seohyMbpB6BZR5mI8mGwXE4MHTzomJ/cN7rICmxqcBlMDw8wDAClYTce/Wd2VAAAAAElFTkSuQmCC);
+  --furnace-off: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAUCAYAAACJfM0wAAAAjklEQVR42mNgoABIS2v9R8YM1AIgw6JSisCY6gZ3TV0MxjgNRvcWsRjZYKyGgwTneFnBcZ6+KgoflxgyxmkwSCMlmKCLiXUtutjAuZhQmOISJ9rFhFIEWS5GTvy4MDY9BF1MrMEUufj/JG2sbIpcDDIIZhiMDeOT7WJi8OBJx+TkvsFdVmBTg9NgamCYeQDDnj3/0ZgJHQAAAABJRU5ErkJggg==);
+  --chest: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAMCAYAAABvEu28AAAAXklEQVR42mNggAJpaa3/5GAGZAASyLaX/78gTZskDNKDYhiIQ6ohMIxhECUYw2v/r1iD8ckpDFjZ6HysXqOqi3CFAa4wJDqwQeIwb+BTQ5RBoDABYaINoqnXBiQdAQBqq2CV0rrU3gAAAABJRU5ErkJggg==);
+  --ore: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAYAAAD+Bd/7AAAAOUlEQVR42mNggAJpaa3/MMyADkCCsxavhWMUhciS/69YYyiEK8gpbUBRCOKjmAISQMYYbkF2JLIkAG5JSk4zO1zIAAAAAElFTkSuQmCC);
+  --coin: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAAMElEQVR42mNgYGBgkJbW+o+MGWCC/69Yo2CwJEzi5BQGOI0iAcMoEiAODMONwmU5ALm0QptLTMa2AAAAAElFTkSuQmCC);
+  --ore-tile: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAGCAYAAADDl76dAAAAPUlEQVR42mNggAJpaa3/MMxAKQAZMmvxWjimyGBkw/5fscYwmGwDc0obUAwG8SlyJcgAZExxWCJHCiWGAQDVOUpO1qieiwAAAABJRU5ErkJggg==);
+  --coin-tile: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAYAAADKfB7nAAAANUlEQVR42mNgYGBgkJbW+o+MGUgBIA3/r1ijYJIMgRlwcgoDnCbLABgmywCQJhgm2QuUBiIAl6dCm8RoFw0AAAAASUVORK5CYII=);
+  --grass: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAeklEQVR42mOIX2H1n5aYAcbw6dehnQUwwymxpOaQP34fUIJhhmOzhIFucYAPgwDNLACDK9ZkW0J1H6AnFKrGAbbUSP9IxpWeqWIBvvRM02RKTGRS1QJSipbBkZOpVppSq9BDsYAaRTW+FDh44oDcvMFAaYUyQpIpLTEAsk8Y4biLVtIAAAAASUVORK5CYII=);
+}
+/* SPRITES END */
+
+/* 生產線：工廠的草地。買了的工人走進來站在輸送帶前，好工具（壓印機）跟著輸送帶開進來 */
+#factory {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 6px 14px 0;
+  padding: 4px 0;
+  background: var(--grass) 0 0 / 48px 48px;
+  border: 3px solid #2f5d1e;
+  border-radius: 10px;
+  image-rendering: pixelated;
+}
+.lane {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  align-items: center;
+  gap: 2px;
+}
+.laneName {                                                       /* 木頭牌子 */
+  justify-self: center;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff3d6;
+  background: #8a5a2b;
+  border: 2px solid #1b1b2a;
+  border-radius: 3px;
+  box-shadow: inset 0 -3px #6b3f1f;
+}
+.belt {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 74px;
+  padding: 0 0 2px 4px;
+  overflow: hidden;
+}
+#toolBelt { height: 54px; }
+.conveyor {                                                       /* 輸送帶：黃黑邊 */
+  position: absolute;
+  left: 0;
+  right: 28px;
+  height: 30px;
+  background: repeating-linear-gradient(90deg, #4a505c 0 8px, #353a45 8px 10px);
+  border: 4px solid #1b1b2a;
+  border-image: repeating-linear-gradient(45deg, #ffd43b 0 6px, #1b1b2a 6px 12px) 4;
+}
+#workerBelt .conveyor { top: 6px; }
+#toolBelt .conveyor { bottom: 4px; }
+.conveyor::after {                                                /* 輸送帶上的石頭和金幣 */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ore-tile) 0 50% / 40px 12px repeat-x;
+}
+#toolBelt .conveyor::after { background: var(--coin-tile) 0 50% / 32px 12px repeat-x; }
+.lane.on .conveyor { animation: beltMove .5s linear infinite; }  /* 在工作：輸送帶會動 */
+.lane.on .conveyor::after { animation: ride 1s linear infinite; }
+#toolLane.on .conveyor::after { animation-duration: .8s; }
+@keyframes beltMove { to { background-position: 10px 0; } }
+@keyframes ride { to { background-position: 40px 50%; } }
+#toolLane.on .conveyor::after { animation-name: rideCoin; }
+@keyframes rideCoin { to { background-position: 32px 50%; } }
+.machine {                                                        /* 輸送帶盡頭：火爐、寶箱 */
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  background: center / contain no-repeat;
+}
+#workerBelt .machine { top: 0; width: 44px; height: 40px; background-image: var(--furnace-off); }
+#workerLane.on .machine { background-image: var(--furnace-on); }
+#toolBelt .machine { bottom: 2px; width: 36px; height: 24px; background-image: var(--chest); }
+
+.unit {                                                           /* 一個工人或一台好工具 */
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 36px;
+  height: 40px;
+  margin-right: -6px;
+  font-size: 28px;
+  line-height: 40px;
+  text-align: center;
+  animation: enter 1.4s linear;                                   /* 買了：從旁邊走進來 */
+}
+@keyframes enter { from { transform: translateX(-560px); } }
+.lane.on .unit.ready { animation: work .25s ease-in-out infinite alternate; }   /* 工作中：一直動 */
+@keyframes work {
+  from { transform: translateY(0) rotate(-10deg); }
+  to { transform: translateY(-6px) rotate(10deg); }
+}
+#workerLane:not(.on) .unit.ready::after {                         /* 沒在工作：睡覺 */
+  content: "💤";
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  font-size: 13px;
+  line-height: 1;
+}
+/* 沒換主題時，用像素圖代替表情符號 */
+.unit[data-icon="👷"] {
+  font-size: 0;
+  background: var(--worker-walk-a) center bottom / contain no-repeat;
+  animation: enter 1.4s linear, walk .3s steps(1) infinite;
+}
+@keyframes walk { 50% { background-image: var(--worker-walk-b); } }
+.unit[data-icon="👷"].ready { animation: none; }
+.lane.on .unit[data-icon="👷"].ready { animation: dig .4s steps(1) infinite; }
+@keyframes dig { 0% { background-image: var(--worker-up); } 50% { background-image: var(--worker-down); } }
+.unit[data-icon="🔨"] {
+  width: 32px;
+  height: 36px;
+  margin-right: -2px;
+  font-size: 0;
+  background: var(--press-up) center bottom / contain no-repeat;
+}
+.unit[data-icon="🔨"].ready { animation: none; }
+.lane.on .unit[data-icon="🔨"].ready { animation: stamp .3s steps(1) infinite; }
+@keyframes stamp { 50% { background-image: var(--press-down); } }
+.more {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  margin-left: 10px;
+  padding: 0 6px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffe45e;
+  background: #1b1b2acc;
+  border-radius: 6px;
+}
+.more:empty { display: none; }
+
+#message {
+  min-height: 30px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 900;
+  color: #ffe45e;
+  padding-bottom: 6px;
+}
+
+/* 開始、勝利、失敗畫面 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  background: #0b1222f0;
+}
+.overlay h1 { margin: 0; font-size: 42px; }
+.overlay p { margin: 0; font-size: 19px; color: #c8d8ef; }
+#startScreen h1 { color: #74c0fc; }
+#winScreen h1 { color: #ffa94d; }
+#loseScreen h1 { color: #ff6b6b; }
+
+/* 試玩紀錄 */
+.record {
+  margin-top: 6px;
+  padding: 8px 18px;
+  font-size: 19px;
+  line-height: 1.6;
+  text-align: left;
+  background: #17243a;
+  border: 2px dashed #ffe45e;
+  border-radius: 12px;
+}
+.record b { color: #ffe45e; font-size: 22px; }
+
+.overlay button {
+  margin-top: 10px;
+  padding: 12px 34px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #10182b;
+  background: linear-gradient(#fff36b, #ffc940);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #c08a00;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<!-- ===== HTML 窗格 ===== -->
+<div id="game">
+  <div class="topbar">
+    <span class="brand" id="brand">🏭 點點工廠</span>
+    <span class="stat"><span id="coinIcon">🪙</span> <b id="coins">0</b></span>
+    <span class="stat">⏱ <b id="time">180</b> 秒</span>
+  </div>
+
+  <div id="goalBar"><div id="goalFill"></div><div id="goalText">🎯 0 / 5000</div></div>
+
+  <div class="main">
+    <div id="field">
+      <button id="coinBtn">🪙</button>
+      <div class="rate">👆 點一下 <b id="perClick">+1</b><br>⏱ 每秒 <b id="perSecond">+0</b></div>
+    </div>
+
+    <div class="shop">
+      <h2>🛒 商店</h2>
+      <button class="item" id="buyWorker">
+        <span class="icon" id="workerIcon">👷</span>
+        <span class="name"><span id="workerName">工人</span> × <span id="workerCount">0</span></span>
+        <span class="info">每秒幫你賺 · <span class="price">🪙 <span id="workerPrice">10</span></span></span>
+      </button>
+      <button class="item" id="buyTool">
+        <span class="icon" id="toolIcon">🔨</span>
+        <span class="name"><span id="toolName">好工具</span> × <span id="toolCount">0</span></span>
+        <span class="info">每點一下多賺 · <span class="price">🪙 <span id="toolPrice">50</span></span></span>
+      </button>
+      <button class="item locked" id="buyThird">
+        <span class="icon" id="thirdIcon">🔒</span>
+        <span class="name" id="thirdName">還沒開放</span>
+        <span class="info" id="thirdInfo">我的版本可以用這一格</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="factory">
+    <div class="lane" id="workerLane">
+      <span class="laneName" id="workerLaneName">工人</span>
+      <div class="belt" id="workerBelt"><div class="conveyor"></div><div class="machine"></div><span class="more"></span></div>
+    </div>
+    <div class="lane" id="toolLane">
+      <span class="laneName" id="toolLaneName">好工具</span>
+      <div class="belt" id="toolBelt"><div class="conveyor"></div><div class="machine"></div><span class="more"></span></div>
+    </div>
+  </div>
+
+  <div id="message"></div>
+
+  <div id="startScreen" class="overlay">
+    <h1>🏭 點點工廠</h1>
+    <p>點 🪙 賺金幣，買 👷 工人幫你賺</p>
+    <p>⏱ <span id="startTime">180</span> 秒內存到 🎯 <span id="startGoal">5000</span> 金幣就贏！</p>
+    <button id="startBtn">▶ 開始</button>
+  </div>
+
+  <div id="winScreen" class="overlay hidden">
+    <h1>🏆 你贏了！</h1>
+    <p id="winText">存到目標了！</p>
+    <div class="record" id="winRecord"></div>
+    <button class="againBtn">↻ 再玩一次</button>
+  </div>
+
+  <div id="loseScreen" class="overlay hidden">
+    <h1>😵 時間到了</h1>
+    <p id="loseText">差一點點！</p>
+    <div class="record" id="loseRecord"></div>
+    <button class="againBtn">↻ 再玩一次</button>
+  </div>
+</div>
+
+  <script>
+/* ===== JavaScript 窗格 ===== */
+// ===== 點點工廠：救援 1（STEP 1 完成：工人每秒賺） =====
+// 現在：每一秒，每個工人賺 workerEarn 個金幣。
+// 還不會：越買越貴、錢不夠時告訴你還差多少。
+
+// ===== 數字表：改一個數字 → 按 Run → 玩玩看 =====
+const goal = 5000;        // 🎯 目標：同時有這麼多金幣就贏
+const timeLimit = 180;    // ⏱ 幾秒內要存到（測試時可以先改成 20）
+const workerPrice = 10;   // 👷 工人一開始賣多少錢
+const workerEarn = 5;     // 👷 每個工人每秒賺幾個金幣
+const toolPrice = 50;     // 🔨 好工具一開始賣多少錢
+const priceUp = 1.1;      // 📈 每買一次，價格變成幾倍
+
+// ===== 主題：換字和表情符號，遊戲規則不變 =====
+const theme = { coin: "🪙", worker: "👷", workerName: "工人", tool: "🔨", toolName: "好工具" };
+
+// ===== 遊戲現在的樣子 =====
+let coins = 0;            // 現在有幾個金幣
+let workers = 0;          // 買了幾個工人
+let tools = 0;            // 買了幾個好工具
+let clickPower = 1;       // 點一下賺幾個金幣
+let prices = { worker: workerPrice, tool: toolPrice };   // 商店現在的價格
+let timeLeft = timeLimit; // 還剩幾秒
+let playing = false;      // 遊戲進行中嗎？
+
+const $ = (id) => document.getElementById(id);
+
+// ===== 點一下大金幣 =====
+function clickCoin() {
+  if (!playing) return;
+  coins = coins + clickPower;
+  showPlus(clickPower, "click");
+  updateScreen();
+  checkWin();
+}
+
+// ===== 計時器：每秒做一次 everySecond =====
+function everySecond() {
+  if (!playing) return;
+  const earned = workers * workerEarn;   // 工人這一秒賺的
+  if (earned > 0) {
+    coins = coins + earned;
+    showPlus(earned);
+  }
+  timeLeft = timeLeft - 1;          // 倒數一秒
+  updateScreen();
+  checkWin();
+  if (playing && timeLeft <= 0) loseGame();   // 時間到就輸
+}
+
+// ===== 商店：買一個東西（name 是 "worker" 或 "tool"）=====
+function buy(name) {
+  if (!playing) return;
+  const price = prices[name];
+  if (coins >= price) {             // 錢夠才買得起
+    coins = coins - price;
+    if (name === "worker") workers = workers + 1;
+    if (name === "tool") {
+      tools = tools + 1;
+      clickPower = clickPower + 1;
+    }
+  }
+  updateScreen();
+}
+
+// ===== 老師寫好的小幫手 =====
+// 金幣旁邊跳出「+3」；生產線上的工人（或點一下時的工具）跟著動起來
+function showPlus(n, from = "work") {
+  wakeUp(from === "click" ? "toolLane" : "workerLane");
+  const p = document.createElement("div");
+  p.className = "plus";
+  p.textContent = "+" + n;
+  p.style.left = 35 + Math.random() * 30 + "%";
+  p.style.top = 20 + Math.random() * 20 + "%";
+  $("field").appendChild(p);
+  setTimeout(() => p.remove(), 800);
+}
+
+// 生產線：買了幾個，就畫幾個（新的從旁邊走進來）
+const maxOnLine = 14;     // 一條線最多畫幾個，再多就寫「+N」
+function drawLine(beltId, icon, count) {
+  const belt = $(beltId);
+  const units = belt.querySelectorAll(".unit");
+  const shown = Math.min(count, maxOnLine);
+  for (let i = units.length; i < shown; i++) {
+    const u = document.createElement("span");
+    u.className = "unit";
+    u.textContent = u.dataset.icon = icon;   // 沒換主題時，CSS 會畫成像素圖
+    u.addEventListener("animationend", () => u.classList.add("ready"), { once: true });
+    belt.insertBefore(u, belt.querySelector(".more"));
+  }
+  for (let i = units.length - 1; i >= shown; i--) units[i].remove();
+  belt.querySelector(".more").textContent = count > maxOnLine ? "+" + (count - maxOnLine) : "";
+}
+
+// 讓一條生產線動起來 1 秒多（沒有再叫，就停下來；工人會睡覺 💤）
+const laneTimers = {};
+function wakeUp(laneId) {
+  $(laneId).classList.add("on");
+  clearTimeout(laneTimers[laneId]);
+  laneTimers[laneId] = setTimeout(() => $(laneId).classList.remove("on"), 1300);
+}
+
+// 畫面下面的一行字，2 秒後消失
+let messageTimer = null;
+function showMessage(text) {
+  $("message").textContent = text;
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(() => ($("message").textContent = ""), 2000);
+}
+
+// 把數字寫到畫面上
+function updateScreen() {
+  $("coins").textContent = coins;
+  $("time").textContent = timeLeft;
+  $("goalFill").style.width = Math.min(100, (coins / goal) * 100) + "%";
+  $("goalText").textContent = "🎯 " + coins + " / " + goal;
+  $("perClick").textContent = "+" + clickPower;
+  $("perSecond").textContent = "+" + workers * workerEarn;
+  $("workerCount").textContent = workers;
+  $("toolCount").textContent = tools;
+  $("workerPrice").textContent = prices.worker;
+  $("toolPrice").textContent = prices.tool;
+  $("buyWorker").classList.toggle("cant", coins < prices.worker);   // 錢不夠：變灰
+  $("buyTool").classList.toggle("cant", coins < prices.tool);
+  drawLine("workerBelt", theme.worker, workers);
+  drawLine("toolBelt", theme.tool, tools);
+}
+
+// 存到目標就贏
+function checkWin() {
+  if (playing && coins >= goal) winGame();
+}
+
+// 試玩紀錄：勝利、失敗畫面上的數字
+function record() {
+  return "⏱ 玩了 <b>" + (timeLimit - timeLeft) + "</b> 秒<br>" +
+    theme.coin + " 有 <b>" + coins + "</b> 個金幣<br>" +
+    theme.worker + " 買了 <b>" + workers + "</b> 個" + theme.workerName + "<br>" +
+    theme.tool + " 買了 <b>" + tools + "</b> 個" + theme.toolName;
+}
+
+function winGame() {
+  playing = false;
+  $("winText").textContent = "你在 " + (timeLimit - timeLeft) + " 秒存到 " + goal + " 個金幣！";
+  $("winRecord").innerHTML = record();
+  $("winScreen").classList.remove("hidden");
+}
+
+function loseGame() {
+  playing = false;
+  $("loseText").textContent = "還差 " + Math.max(0, goal - coins) + " 個金幣！";
+  $("loseRecord").innerHTML = record();
+  $("loseScreen").classList.remove("hidden");
+}
+
+function startGame() {
+  coins = 0;
+  workers = 0;
+  tools = 0;
+  clickPower = 1;
+  prices = { worker: workerPrice, tool: toolPrice };
+  timeLeft = timeLimit;
+  playing = true;
+  $("message").textContent = "";
+  $("startScreen").classList.add("hidden");
+  $("winScreen").classList.add("hidden");
+  $("loseScreen").classList.add("hidden");
+  updateScreen();
+}
+
+// 主題的字和表情符號
+$("coinBtn").textContent = theme.coin;
+$("coinIcon").textContent = theme.coin;
+$("workerIcon").textContent = theme.worker;
+$("workerName").textContent = theme.workerName;
+$("toolIcon").textContent = theme.tool;
+$("toolName").textContent = theme.toolName;
+$("workerLaneName").textContent = theme.workerName;
+$("toolLaneName").textContent = theme.toolName;
+$("startTime").textContent = timeLimit;
+$("startGoal").textContent = goal;
+
+// 按鈕
+$("coinBtn").addEventListener("click", clickCoin);
+$("buyWorker").addEventListener("click", () => buy("worker"));
+$("buyTool").addEventListener("click", () => buy("tool"));
+$("startBtn").addEventListener("click", startGame);
+document.querySelectorAll(".againBtn").forEach((b) => b.addEventListener("click", startGame));
+$("coinBtn").addEventListener("dblclick", (e) => e.preventDefault());   // 點很快也不會放大
+
+// 計時器：每 1000 毫秒（= 1 秒）叫一次 everySecond
+setInterval(everySecond, 1000);
+updateScreen();
+  </script>
+</body>
+</html>

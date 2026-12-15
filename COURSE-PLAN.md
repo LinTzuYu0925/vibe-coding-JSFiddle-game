@@ -138,7 +138,7 @@ The home page labels a deck 「第 N 堂」 from its folder number, so deck 04 s
 
 | Word | Question for students | 08 Memory | 09 Quiz | 10 Maze | 11 Platformer | 13 Clicker | 14 Duel |
 |---|---|---|---|---|---|---|---|
-| 目標 Goal | 我要做到什麼？ | find all pairs | answer every question | reach the exit | reach the flag | 1000 coins | first to 5 stars |
+| 目標 Goal | 我要做到什麼？ | find all pairs | answer every question | reach the exit | reach the flag | 5000 coins in 3 min | first to 5 stars |
 | 規則 Rules | 我可以做什麼、不能做什麼？ | flip two at a time | pick one answer | walls block; a key opens the door | jump only from the ground | buy only what you can pay for | each player has own keys |
 | 挑戰 Challenge | 什麼讓它變難？ | 20-move limit | 3 hearts | timer, enemy, harder maps | gaps, enemy, level 2 | time limit, rising prices | the other player |
 | 回饋 Feedback | 我做了一件事，遊戲怎麼回答我？ | card flips; a match stays open | ✔／✘, score, stars | key picked up, door opens | coin sound, score | coins jump up | point, round winner |
@@ -233,7 +233,7 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
   「調難一點」; compare before and after.
 - Starter: a big button and a coin counter; clicking adds nothing yet; win / lose screens exist.
 - STEPs: ① clicking earns coins, and a worker earns automatically every second (timer)
-  ② upgrade shop: each upgrade earns more and its price grows ③ goal: 1000 coins in 3 minutes → win / lose;
+  ② upgrade shop: each upgrade earns more and its price grows ③ goal: 5000 coins in 3 minutes → win / lose (changed from 1000 on 2026-12-15: with 1000, clicking alone almost wins, so workers did not matter);
   ask the AI to balance it when it is too easy or too hard.
 - Own version: a new upgrade, a golden bonus that appears for 3 seconds, a different theme.
 - Goals: 做出 an upgrade that pays back; 說出 why prices grow (feedback vs. challenge); 改 numbers until a partner just barely wins.
