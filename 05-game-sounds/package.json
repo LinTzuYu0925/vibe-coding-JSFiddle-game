@@ -1,0 +1,14 @@
+{
+  "name": "game-sounds",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export",
+    "export:png": "slidev export --format png --output dist/png --timeout 60000",
+    "sounds": "node scripts/make-sounds.mjs",
+    "starter": "node scripts/make-starter.mjs",
+    "shots": "node scripts/capture-shots.mjs"
+  }
+}
