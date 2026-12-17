@@ -465,6 +465,8 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
    each approved before its slides are built. (08–13 already have outlines.)
    **The new 02, 03, 04 decks are not built now** (author, 2026-12-17); their cards in §4a stay as the plan.
    Until they exist, 05–07 assume what those cards say students can do; each 05–07 outline lists that assumption.
+   **Built 2026-12-17:** decks 05, 06, 07 (slides, starters and rescue fiddles with Playwright tests, NOTES.md).
+   Teacher prep left for each is in its NOTES.md (make the fiddles, fill `fiddles.json`, Classroom assignment).
 2b. Change `scripts/build-site.mjs` so the home page lists only the new 02–04 decks, with the old ones in a 「舊版」
    list or unlisted; their URLs keep working.
 3. After approval: update CLAUDE.md's course table and its "Timing slipped" note; update 08's outline line
