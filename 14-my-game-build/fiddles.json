@@ -1,0 +1,10 @@
+{
+  "_README": "TEACHER: the ONLY place to fill in the fiddle links (see NOTES.md prep checklist). Paste each address, e.g. jsfiddle.net/k3x9ab2q/0 (with or without https://). Empty = slides and notes show 老師課前填入. blank = the empty complete game students fork (starter/blank-game.html); rescue1 = blank + a small star-catching game that works (starter/rescue-1.html). old* = the finished games of classes 08-13 for students with no idea (copied from those decks' fiddles.json). Shooter (06), dodge (07) and football (04-05) fiddles are not made yet, so they are not offered.",
+  "blank": "https://jsfiddle.net/s63dhfqm/",
+  "rescue1": "https://jsfiddle.net/81r2o0zL/",
+  "old08": "https://jsfiddle.net/jn9ermg7/1/",
+  "old09": "https://jsfiddle.net/tneh8gvk/",
+  "old10": "https://jsfiddle.net/8Lquv7n3/",
+  "old11": "https://jsfiddle.net/ywmqn0h1/",
+  "old13": "https://jsfiddle.net/t2remh98/2"
+}

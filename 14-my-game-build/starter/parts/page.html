@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的遊戲</title>
+  <style>
+/* ===== CSS 窗格 ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: #10182b;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+#game {
+  position: relative;
+  width: min(100%, 560px);
+  background: #17243a;
+  border: 3px solid #344968;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px #0008;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #10233c, #1e4260);
+}
+.brand { font-size: 21px; font-weight: 900; color: #ffd43b; }
+.stat { font-weight: bold; color: #c8d8ef; }
+.stat b { color: #ffe45e; font-size: 22px; }
+
+/* 遊戲區：你的遊戲畫在這裡（寬 560、高 360） */
+#play {
+  position: relative;
+  height: 360px;
+  background: #0d1626;
+  overflow: hidden;
+}
+
+/* 開始／勝利／失敗畫面：蓋在遊戲區上面 */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 20px;
+}
+.screen h1 { margin: 0; font-size: 34px; }
+.screen p { margin: 0; font-size: 19px; }
+.screen button {
+  font: inherit;
+  font-size: 22px;
+  font-weight: 900;
+  padding: 8px 26px;
+  border: 3px solid #000;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000;
+}
+.screen.start { background: #1b3a78ee; }   /* 開始 = 藍 */
+.screen.win   { background: #9a5b12ee; }   /* 勝利 = 橘 */
+.screen.lose  { background: #7a1d27ee; }   /* 失敗 = 紅 */
+.screen.start button { background: #6ea8ff; }
+.screen.win button   { background: #ffa94d; }
+.screen.lose button  { background: #ff5e6c; }
+.hidden { display: none; }
+  </style>
+</head>
+<body>
+<!-- ===== HTML 窗格 ===== -->
+<div id="game">
+  <div class="topbar">
+    <span class="brand" id="title">我的遊戲</span>
+    <span class="stat">分數 <b id="score">0</b></span>
+    <span class="stat">命 <b id="lives">3</b></span>
+  </div>
+
+  <div id="play">
+    <!-- 遊戲區：你的遊戲畫在這裡 -->
+  </div>
+
+  <div class="screen start" id="startScreen">
+    <h1 id="startTitle">我的遊戲</h1>
+    <p id="startText">按下開始，就能玩！</p>
+    <button id="startBtn">▶ 開始</button>
+  </div>
+  <div class="screen win hidden" id="winScreen">
+    <h1>🏆 你贏了！</h1>
+    <p id="winText">太棒了！</p>
+    <button class="againBtn">再玩一次</button>
+  </div>
+  <div class="screen lose hidden" id="loseScreen">
+    <h1>💥 遊戲結束</h1>
+    <p id="loseText">再試一次！</p>
+    <button class="againBtn">再玩一次</button>
+  </div>
+</div>
+
+<script>
+/* ===== JavaScript 窗格 ===== */
+/*JS*/
+</script>
+</body>
+</html>

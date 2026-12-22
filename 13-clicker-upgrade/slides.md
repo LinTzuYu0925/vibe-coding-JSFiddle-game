@@ -974,23 +974,24 @@ hostOnly: true
 <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:.4rem;align-items:center">
 <div class="card center" style="margin:0">
   <span class="tag">示意圖</span>
-  <div class="huge">🔵 ⭐ 🔴</div>
-  <div class="big yellow" style="font-size:1.5rem">⬅️⬆️➡️ vs W A S D</div>
-  <div style="font-size:1.1rem">兩個人在同一台電腦上搶星星</div>
+  <div class="huge">📝 🎨 🎮</div>
+  <div class="big yellow" style="font-size:1.5rem">目標 ▸ 規則 ▸ 挑戰 ▸ 回饋</div>
+  <div style="font-size:1.1rem">你的設計卡＋遊戲畫面草圖</div>
 </div>
 <div>
-  <div class="big yellow">雙人對決 ⚔️</div>
+  <div class="big yellow">我的遊戲 🎮</div>
   <div style="font-size:1.2rem;line-height:1.7;margin-top:.4rem">
-    🎮 新遊戲：兩個人一起玩<br>
-    ⭐ 先拿到 5 顆星的贏，三戰兩勝<br>
-    🤖 要學：加一個大功能，<b>不要弄壞</b>已經好的<br>
+    🎮 最後兩堂：做<b>你自己的遊戲</b><br>
+    💡 上課時：先想<b>點子</b>、畫<b>草圖</b>，再寫<b>設計卡</b><br>
+    🤖 要學：請 AI 給點子，<b>自己選</b><br>
   </div>
 </div>
 </div>
 
 <!--
 ⏱ 1 分鐘。老師頁（學生網站看不到）。
-「下一堂做雙人遊戲：兩個人用同一個鍵盤搶星星，一個用方向鍵，一個用 WASD。」
-「我們會學：加一個很大的新功能時，怎麼保護已經做好的東西（Prompt 的 ③ 不能弄壞）。」
+「下一堂和再下一堂，是最後兩堂：做你自己的遊戲。第一堂做出來、和夥伴試玩；第二堂修好、發布、發表。」
+「下一堂先想點子、畫草圖，再寫設計卡（目標、規則、挑戰、回饋）。回家可以先想：你喜歡什麼？想做哪一種遊戲？」
+（課前：建立 Classroom「第 14 堂：我的遊戲 ①」，一週前貼出三張設計卡範例。）
 提醒：今天的作業要交 fiddle 連結（有版本編號）。
 -->

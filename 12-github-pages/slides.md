@@ -742,12 +742,12 @@ AI 修壞了：用網址最後的版本編號回到上一版，換一種說法�
   <div class="shot"><span class="label tag neon">真實畫面</span><img src="/img/gh-edit-button.png" alt="A file on GitHub with the pencil Edit button outlined"><div class="hl" style="left:83%;top:5%;width:6.5%;height:16%"></div><div class="hl-note" style="left:62%;top:24%">✏️ Edit this file</div></div>
   <div class="small" style="margin-top:.3rem">真實畫面：GitHub 說明文件的範例檔案</div>
   <div class="card green" style="font-size:1.08rem;margin-top:.9rem">🔁 <b>改遊戲的路</b><br>🍳 JSFiddle 改、Save → 🤖 合成 → 🍱 GitHub 換掉 → 📱 重新整理</div>
-  <div class="card yellow" style="font-size:1rem">第 17 堂發布<b>期末遊戲</b>也是這樣做</div>
+  <div class="card yellow" style="font-size:1rem">第 15 堂發布<b>期末遊戲</b>也是這樣做</div>
 </div>
 </div>
 
 <!--
-⏱ 6 分鐘。學生自己做。這是「改了遊戲以後怎麼更新網址」：以後每次改都走同一條路，期末遊戲（第 17 堂）也一樣。
+⏱ 6 分鐘。學生自己做。這是「改了遊戲以後怎麼更新網址」：以後每次改都走同一條路，期末遊戲（第 15 堂）也一樣。
 第 2 步：回第 8 頁，五格選好的答案還在（同一個分頁），三個程式框是空的，要重新從 JSFiddle 貼最新的三格（尤其是 JavaScript，剛剛改過）。
 第 4 步：GitHub 打開 index.html 這個檔案，右上角的鉛筆 ✏️（Edit this file）。右圖是 GitHub 說明文件的真實畫面（範例檔案），位置一樣。
 第 5 步：點一下程式框裡面再 Ctrl+A，才不會全選到整個網頁。Commit changes 跟第 10 頁一樣按兩次（小視窗選 Commit directly to the main branch）。

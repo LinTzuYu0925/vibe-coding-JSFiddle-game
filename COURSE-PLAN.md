@@ -1,4 +1,4 @@
-# Course plan: classes 02–17
+# Course plan: classes 02–15
 
 Course map for the Vibe Coding game course. Read `CLAUDE.md` first (students, class routine,
 prompt method). This file says **which game, mechanic, skill and design idea each class carries**; the detailed
@@ -9,8 +9,11 @@ were taught. Six new 90-minute decks (§4a) replace them in **new folders**; the
 `02-how-does-the-game-think`, `03-github-hosting`, `04-game-experience-design` are **not rebuilt**: they stay as they
 are, at the same URLs, as the record of what was taught. New decks copy good slides from them; they never edit them.
 
+**Changed 2026-12-22: only two classes are left after 13, so the final project is two decks, 14 and 15**
+(§4b). The two-player duel is an optional extra (「選修」), not built and not scheduled.
+
 Decided with the author on 2026-11-08:
-- Decks 02–04 took classes 02–07 (timing slipped), so ten classes remain: 08–17.
+- Decks 02–04 took classes 02–07 (timing slipped), so ten classes remained: 08–17 (now 08–15, see above).
   (Superseded 2026-12-17: classes 02–07 get six new decks, see §4a.)
 - The course ends with every student's **own game, hosted on GitHub Pages, shown at a showcase**.
 - Genres the author wants: memory / quiz (puzzle), maze (top-down), platformer.
@@ -29,7 +32,7 @@ comes back and tell it what broke. Around that they learn to **design** a game, 
 ### A. 跟 AI 合作 Working with AI (the vibe-coding method, the core of the course)
 | Teaching point | The child can show | Where |
 |---|---|---|
-| Describe clearly: four-part prompt ① 加什麼 ② 怎麼動 ③ 不能弄壞 ④ 怎麼檢查 | fill the four parts for their own change | 04 (introduced, all parts written), every class; first own prompt 08; whole game 15–16 |
+| Describe clearly: four-part prompt ① 加什麼 ② 怎麼動 ③ 不能弄壞 ④ 怎麼檢查 | fill the four parts for their own change | 04 (introduced, all parts written), every class; first own prompt 08; whole game 14–15 |
 | The AI needs context: paste the **latest** code | prompt includes the current JS | 02 (first AI change), every class |
 | The AI can't see your files: give it a link it can use | paste a tested raw URL into the prompt | 03, 05 |
 | Ask for the answer form you can use | complete JS (02–09) / complete functions found with Ctrl+F (10 on) | 02, 10 |
@@ -39,10 +42,10 @@ comes back and tell it what broke. Around that they learn to **design** a game, 
 | Ask the AI to explain in plain Chinese | 「這一段是什麼意思？請用小學生聽得懂的話」 | 10 on |
 | Describe how it should feel, then tune numbers | 「跳太低了，請跳高一點」「我 1 分鐘就贏了，請調難一點」 | 11, 13 |
 | Ask the AI to change the shape of code, not the game | merge three panes into one HTML file, game unchanged | 12 |
-| ③ 不能弄壞: protect what already works when adding a big change | check the old features still work after the change | 14 |
-| Ask the AI for ideas, then choose yourself | pick one of the AI's ideas and say why | 15 |
-| Keep a conversation going when the fix fails: one bug per message, roll back and say it differently | fix a bug in two or three messages | 16 |
-| You are the designer, the AI is the tool | say what they decided vs. what the AI wrote | 15–17 |
+| ③ 不能弄壞: protect what already works when adding a big change | check the old features still work after the change | 14 (own prompt ③; the optional duel teaches it fully) |
+| Ask the AI for ideas, then choose yourself | pick one of the AI's ideas and say why | 14 |
+| Keep a conversation going when the fix fails: one bug per message, roll back and say it differently | fix a bug in two or three messages | 15 |
+| You are the designer, the AI is the tool | say what they decided vs. what the AI wrote | 14–15 |
 
 ### B. 遊戲設計 Game design
 | Teaching point | The child can show | Where |
@@ -51,8 +54,8 @@ comes back and tell it what broke. Around that they learn to **design** a game, 
 | A complete game: 開始／遊玩／勝利／失敗／重玩 | play their game to every stage | 04 (football), 06 (shooter, applied by the students), every starter |
 | Balance: too easy is boring, too hard is frustrating | change one number, replay, say what changed | 06 (lives, speed-up), 08 (move limit), 11 (gravity), 13 (prices) |
 | Different genres need different rules | say what is new in this genre | 02–14, one genre or mechanic per class (shooter, football, dodge, then 08–14) |
-| Playtesting finds what the maker can't see | watch a partner play and tick a list | 04, 07, 08, 14, 16, 17 |
-| Plan before building | fill a design card for their own game | 15 |
+| Playtesting finds what the maker can't see | watch a partner play and tick a list | 04, 07, 08, 14, 15 |
+| Plan before building | fill a design card and a game-view sketch for their own game | 14 |
 
 ### C. 遊戲怎麼想 How a game thinks (recognise and find with Ctrl+F, never type)
 | Idea | Plain-Chinese meaning for the slide | Where |
@@ -76,7 +79,7 @@ comes back and tell it what broke. Around that they learn to **design** a game, 
 | Make numbers small to test (20 → 3), then change back | reach the lose screen quickly | 08 on |
 | Bug report: 我做了什麼 ＋ 看到什麼 ＋ 我期待什麼 | send one good bug message | 05 (introduced), every class |
 | Symptoms point to causes | use a symptom table | 04, 08 on |
-| Roll back to a version that worked | open a lower version index | 02 (version index), 07 (first real roll-back), 16 |
+| Roll back to a version that worked | open a lower version index | 02 (version index), 07 (first real roll-back), 15 |
 | Stuck is normal: rescue fiddle, then keep going | fork the rescue fiddle and continue | every class |
 
 ### E. 電腦與網路 Computer and web skills
@@ -87,16 +90,16 @@ comes back and tell it what broke. Around that they learn to **design** a game, 
 | A URL has parts: game index / version index | say which number is theirs | 02 (fiddle), 03 (raw URL), every submission |
 | Files live in the cloud, not on the laptop | open their work on a new laptop | every class |
 | GitHub: repository, upload, raw URL | use a raw URL for a picture or sound | 03 (picture), 05 (sound) |
-| GitHub: create a file, Commit changes, Pages | open their game from a `github.io` link | 12, 17 |
+| GitHub: create a file, Commit changes, Pages | open their game from a `github.io` link | 12, 15 |
 | Fiddle link vs. Pages link | say who can play which | 12 |
 
 ### F. 數位公民 Digital citizenship and AI literacy
 | Teaching point | The child can show | Where |
 |---|---|---|
-| Privacy: no real name, school, photo or address in prompts, repos or public games | use a nickname in the repo and game | 12, 17; reminder when using AI |
+| Privacy: no real name, school, photo or address in prompts, repos or public games | use a nickname in the repo and game | 12, 15; reminder when using AI |
 | Public means anyone can see it | say who can open a Pages link | 12 |
-| Use pictures and sounds you are allowed to use (own drawings, free assets); commercial games are for learning, not for copying into a published game | say where their assets came from | 03, 05, 15, 17 |
-| Kind, useful feedback: ⭐ one thing I liked ＋ 💡 one idea | give ⭐ + 💡 to a classmate | 08, 14, 16, 17 |
+| Use pictures and sounds you are allowed to use (own drawings, free assets); commercial games are for learning, not for copying into a published game | say where their assets came from | 03, 05, 14, 15 |
+| Kind, useful feedback: ⭐ one thing I liked ＋ 💡 one idea | give ⭐ + 💡 to a classmate | 08, 14, 15 |
 | Accounts and passwords are private | log in without sharing a password | every class (login time) |
 
 ### Not taught
@@ -123,13 +126,12 @@ every class repeats are in §5.
 | 11 `11-platformer-gravity` | 跳跳平台 Platformer | **describe a feeling** (跳太低、掉太快) and let the AI tune numbers | 挑戰 (gaps, enemy, level 2) | **gravity and speed**, game loop, collision with platforms | bug sentence on a moving game |
 | 12 `12-github-pages` | 發布我的遊戲 (a game from 08–11) | ask the AI to **change the shape of code** (merge into one HTML file) without changing the game | check all four words + 完整遊戲 | — | **GitHub Pages**, commit, fiddle link vs Pages link; **privacy and public links** (nicknames) |
 | 13 `13-clicker-upgrade` | 點點工廠 Clicker / idle | **balance with playtest numbers** (「我 1 分鐘就贏了」) | 回饋 loop + 挑戰 balance | **timer** (every second), variables that grow | — |
-| 14 `14-two-player-duel` | 雙人對決 Two-player star grab | **③ 不能弄壞**: add a big feature and protect what works | 目標 (first to 5, best of three) + 完整遊戲 with rounds | two event sets (two players' keys), collision, random | pair playtest as the main check |
-| 15 `15-my-game-plan` | 我的遊戲 ① 企劃與開工 | **ask the AI for ideas, choose yourself**; turn the design card into own prompts | all four + 完整遊戲, planned | (student's choice) | allowed pictures and sounds |
-| 16 `16-my-game-build` | 我的遊戲 ② 製作與試玩 | **keep a fix conversation going**: one bug per message, roll back, say it differently | all four + 完整遊戲, working | (student's choice) | roll back by version index, playtest swap |
-| 17 `17-my-game-showcase` | 我的遊戲 ③ 發布與發表會 | **say what I decided vs what the AI wrote** | all four, shown to the class | — | Pages again, gallery with ⭐ + 💡, final link in Classroom |
+| 14 `14-my-game-build` | 我的遊戲 ① 企劃、製作、試玩 (own game from scratch, or an existing game + twist) | **ask the AI for ideas, choose yourself**; design card + game-view sketch (AI draws, Google Drawings refines) → own four-part prompts (③ 不能弄壞 written by the student) | all four + 完整遊戲, planned and first built | (student's choice) | partner playtest; allowed pictures and sounds |
+| 15 `15-my-game-showcase` | 我的遊戲 ② 修好、發布、發表會 | **keep a fix conversation going**: one bug per message, roll back, say it differently; **say what I decided vs what the AI wrote** | all four, shown to the class | — | roll back by version index; Pages again (class 12 routine); gallery with ⭐ + 💡; final link in Classroom |
+| (選修) `14-two-player-duel` | 雙人對決 Two-player star grab | ③ 不能弄壞 | 目標 + 完整遊戲 with rounds | two event sets, collision, random | **Optional extra, not built, not scheduled** (card kept in §4b) |
 
 Proposed folders: `08-memory-match`, `09-quiz-adventure`, `10-maze-tile-map`, `11-platformer-gravity`, `12-github-pages`,
-`13-clicker-upgrade`, `14-two-player-duel`, `15-my-game-plan`, `16-my-game-build`, `17-my-game-showcase`.
+`13-clicker-upgrade`, `14-my-game-build`, `15-my-game-showcase` (the optional `14-two-player-duel` is not a folder).
 
 Folder names are proposals until a deck is published; after that they never change (CLAUDE.md).
 New folders for 02–07 (decided 2026-12-17): `02-shooter-variables`, `03-github-my-ship`, `04-complete-game`,
@@ -151,21 +153,20 @@ Both an old and a new deck start with 02, 03 and 04, so the home page would show
 - Prompt blanks start in 03 with the easiest kind there is (paste a URL) and reach 選一個 + 數字 by 06–07, which is
   exactly where 08 STEP 1 starts (§5).
 
-**Why this order (08–17)**
+**Why this order (08–15)**
 - The AI strand grows one step per class: trust but test (08) → check content (09) → work with parts of the code and
   ask why (10) → describe a feeling (11) → reshape code (12) → tune with evidence (13) → protect what works (14) →
-  lead the AI with your own plan (15–17).
+  lead the AI with your own plan (14–15). Tune with evidence (13) is the last guided class.
 - 08–09 have no reflexes and no movement: a calm start after the shooter and football games, and the first mouse game.
 - 10 brings grids and levels; 11 (physics) is the hardest technical class and sits mid-way, not just before the final project.
-- 12 teaches GitHub Pages while students have four fresh games to choose from, so class 17 is a repeat, not new.
-- 13–14 are lighter and social (numbers to balance, a partner to beat).
-- 15–17 are the final project: plan, build and playtest, publish and show.
+- 12 teaches GitHub Pages while students have four fresh games to choose from, so class 15 is a repeat, not new.
+- 13 is lighter (numbers to balance). 14–15 are the final project: plan, build and playtest (14), fix, publish and show (15).
 
 ## 3. Two ideas for every game: 遊戲設計四個字 and 完整遊戲
 
 ### 遊戲設計四個字 (is it a game, and is it fun?)
 
-| Word | Question for students | 08 Memory | 09 Quiz | 10 Maze | 11 Platformer | 13 Clicker | 14 Duel |
+| Word | Question for students | 08 Memory | 09 Quiz | 10 Maze | 11 Platformer | 13 Clicker | (選修) Duel |
 |---|---|---|---|---|---|---|---|
 | 目標 Goal | 我要做到什麼？ | find all pairs | answer every question | reach the exit | reach the flag | 5000 coins in 3 min | first to 5 stars |
 | 規則 Rules | 我可以做什麼、不能做什麼？ | flip two at a time | pick one answer | walls block; a key opens the door | jump only from the ground | buy only what you can pay for | each player has own keys |
@@ -192,7 +193,7 @@ Every starter has these screens in its HTML already; STEPs make them work.
 - **Recap**: each student says which word they changed.
 - **設計卡 (design card)**: four boxes (目標／規則／挑戰／回饋) shown on the slides. The Classroom assignment has
   an **optional** box for it: students may type a few words, nobody has to. Spoken answers count.
-  In class 15 the design card becomes the plan for the student's own game. Never on paper or a local file.
+  In class 14 the design card becomes the plan for the student's own game. Never on paper or a local file.
 
 ## 4a. Class cards 02–07 (approved 2026-12-17)
 
@@ -304,7 +305,7 @@ the new deck can copy (the old decks themselves stay unchanged), so nothing good
 - Goals: 做出 a dodge game you win by lasting 30 seconds; 說出 my version index before and after a roll-back;
   說出 how the goal differs from the shooter's and the football game's.
 
-## 4b. Class cards 08–17 (input for each outline.md)
+## 4b. Class cards 08–15 (input for each outline.md)
 
 Every starter has its HTML and CSS ready: start screen, play area, win screen, lose screen and replay button
 (students change JavaScript only). Each STEP is one visible change that can be tested by playing, and has a rescue
@@ -362,7 +363,7 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
 - Changed 2026-12-08 with the author: the file is `index.html` (Visit site opens the game, no URL typing), so the link is
   `<user>.github.io/<repo>/`; students play on their own **iPad** (iPads can't run JSFiddle well: page 2 opens the old fiddle
   on the iPad, then 「JSFiddle 遊戲 vs HTML 遊戲」 = 廚房 vs 便當); links reach the iPad through Classroom; a fill-in design card
-  for the chosen game. Class 17 updates the same `index.html` with ✏️ Edit.
+  for the chosen game. Class 15 updates the same `index.html` with ✏️ Edit.
 - Submission: Pages link + fiddle link.
 - Every Pages screen shown click by click with real screenshots (`technical-research-fact-checking`).
 - Goals: 做出 a game link anyone can open; 測試 it on another laptop; 說出 the difference between a fiddle link and a Pages link.
@@ -377,45 +378,42 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
 - Own version: a new upgrade, a golden bonus that appears for 3 seconds, a different theme.
 - Goals: 做出 an upgrade that pays back; 說出 why prices grow (feedback vs. challenge); 改 numbers until a partner just barely wins.
 
-### 14 雙人對決 Two-player star grab
-- AI focus: ③ 不能弄壞. Adding a second player touches almost every function; students list what must keep working
-  before they prompt, and test that list afterwards.
-- Starter: arena with one player (arrow keys) and a star that reappears when touched; one score.
-- STEPs: ① a second player on `W A S D` ② each player scores, first to 5 wins the round
-  ③ best of three rounds → match winner screen → replay.
-- Pair playtest is the main check; building stays individual (one fork each).
-- Own version: power-up, obstacle, faster star.
-- Goals: 做出 a two-player game with rounds; 測試 it with a partner; 說出 the goal of a round and of a match.
+### 14 我的遊戲 ① 企劃、製作、試玩 (`14-my-game-build`, 90 min)
+- AI focus: ask the AI for ideas (「給我 5 個點子」), choose one yourself and say why; turn the design card into own
+  four-part prompts (③ 不能弄壞 written by the student). Citizenship: allowed pictures and sounds.
+- **Two paths.** Default, encouraged: **a game from scratch in an empty JSFiddle** (changed 2026-12-22: no frame, so the AI design is not restricted). STEP 1: the AI gives HTML, CSS and JavaScript in three separate boxes, pasted into the three panes; after that HTML and CSS are set and students change JavaScript only. The blank complete-game starter (start/win/lose/replay screens) stays as an **optional** helper. Only students with no idea: fork an **existing** finished fiddle from
+  08–13 (links in each deck's `fiddles.json`) and add a twist.
+- Order in class (decided 2026-12-22): **idea (AI gives 5, I choose) → sketch (AI draws, Google Drawings) → design card** (遊戲名字, 我的遊戲像, 目標／規則／挑戰／回饋, 完整遊戲 five-stage line) → build. The Classroom post a week before only holds the three sample cards.
+  In class: three sample cards made from **games the class already made** (太空射擊 06, 記憶翻牌 08, 迷宮尋寶 10; real screenshots, no invented games) so students see what each box means; every student fills the card in class, after the sketch.
+- **Game-view sketch** next to each card: samples are drawn by the teacher; students ask the AI to draw theirs (emoji/text
+  layout), then refine it in Google Drawings (link in Classroom); the layout text goes into the STEP 1 prompt.
+- Timeline: hook 5 · two paths + fork 8 · ideas 10 · sketch 10 · sample cards + card → prompt 12 · STEP 1 17 · STEP 2 8 ·
+  partner playtest 15 · save + submit 5.
+- STEP 1 (scratch): the AI writes the whole JS with all five 完整遊戲 stages; (starter path) build the twist. STEP 2: one more change.
+- Classroom: 「第 14 堂：我的遊戲 ①」 (fiddle link with version index, Drawing link, bug list).
+- Goals: 說出 my game's goal, rules, challenge and feedback and show its screen; 做出 a game that starts, plays and ends; 測試 with a partner.
 
-### 15 我的遊戲 ① 企劃與開工
-- AI focus: ask the AI for ideas (「給我 5 個讓記憶翻牌更好玩的點子」), choose one yourself and say why; turn the
-  design card into own four-part prompts. Citizenship: use pictures and sounds you are allowed to use.
-- Review the genres from 02–14 → choose one starter (teacher's starter fiddles linked from the slides) + one twist →
-  fill the 設計卡 (目標／規則／挑戰／回饋) + 完整遊戲 checklist, optionally typed in the Classroom box →
-  turn each box into a four-part prompt → first change + Save.
-- Fallback: a "blank complete game" starter (start / play / win / lose / replay already working) for students who want
-  something different.
-- Goals: 說出 (or write) my game's goal, rules, challenge and feedback; 改 the first part of my game and save it.
+### 15 我的遊戲 ② 修好、發布、發表會 (`15-my-game-showcase`, 90 min)
+- AI focus: keep a fix conversation going (one bug per message; if the fix makes it worse roll back to the last good
+  version index and say it differently); in the showcase say 「我決定……，AI 幫我寫……」.
+- Timeline: recap + partner's ⭐ 💡 and bug 5 · fix-conversation demo with a wrong fix and roll-back 12 · fix bugs 22 ·
+  polish 8 · publish with the class-12 routine 15 · gallery 18 · showcase sentence + course recap + final link 10.
+- Publish: ask the AI to merge into one HTML file, ✏️ Edit `index.html` in the class-3 repo, Commit changes, open the Pages
+  link on the iPad; nickname only. Check before class that shooter / dodge / football games merge cleanly (08–11 and 13 are tested in decks 12–13).
+- Classroom: 「第 15 堂：我的遊戲 ②」 (Pages link + fiddle link).
+- Goals: 修好 at least one bug a partner found; 做出 my final game link; 說出 what I decided vs what the AI wrote.
 
-### 16 我的遊戲 ② 製作與試玩
-- AI focus: keep a fix conversation going: one bug per message; if the AI's fix makes it worse, roll back to the last
-  good version index and describe the bug differently.
-- Build loop with teacher check-ins; mid-class playtest swap with the four words + 完整遊戲 checklist; teacher demo of
-  rolling back by opening a lower version index; bug-report sentence; fix + Save.
-- Goals: 修好 at least one bug a partner found; every 完整遊戲 stage works in my game.
-
-### 17 我的遊戲 ③ 發布與發表會
-- AI focus: in the showcase each student says what they decided and what the AI wrote (「我決定……，AI 幫我寫……」).
-- Final polish (short) → publish with the class-12 routine (update the existing file or add `index.html`) →
-  game gallery: each student plays three classmates' games and leaves ⭐ one thing I liked + 💡 one idea →
-  course recap (all the genres, the four words, 完整遊戲).
-- Goals: 做出 my final game link; 說出 my game's goal, rules, challenge and feedback to the class.
+### 14 (選修) 雙人對決 Two-player star grab: optional, not built, not scheduled
+- Kept as an extra if a teacher gets a spare class. AI focus ③ 不能弄壞: adding a second player touches almost every
+  function, so students list what must keep working and test it. Starter: arena with one player (arrow keys) and a star.
+  STEPs: ① second player on `W A S D` ② each scores, first to 5 wins the round ③ best of three → match screen → replay.
+  Pair playtest is the main check.
 
 ## 5. Threads through all classes
 
 - **Working with AI first**: every class names its AI focus on the roadmap slide and in the recap, before the game
   content. Output form: whole JS (02–09) → find and replace one function (10 on). Own prompts: one in each
-  own-version slot from 08, a whole game in 15–16.
+  own-version slot from 08, a whole game in 14–15.
 - **Prompt fill-in ladder (decided 2026-11-09)**: students learn to write their own four-part prompts because the
   teacher's prompts fade. Blanks (`<Ph>`) grow from STEP to STEP inside a class, and every class's first STEP starts
   at least where the previous class's last guided STEP ended. Blank kinds, easiest first:
@@ -439,7 +437,7 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
   | 10 | ①②④ blank; ③ written | ①–④ blank, no word bank | four headings only |
   | 11 | ①–④ blank, word bank | ①–④ blank, no word bank | four headings only |
   | 12–14 | ①–④ blank in every STEP; slide gives only context + technical names + output form | same | same |
-  | 15–17 | students write the context sentence too, from their design card; slide shows the four headings and the output-form line | | |
+  | 14–15 | students write the context sentence too, from their design card; slide shows the four headings and the output-form line | | |
 - **Habits** every deck repeats: one change at a time, always paste the latest code, test before ☁️ Save,
   bug-report sentence 「我做了什麼 ＋ 看到什麼 ＋ 我期待什麼」, roll back by version index.
 - **Nothing local**: starters are fiddles, images and sounds live in the class-3 GitHub repo, links and design cards
@@ -452,10 +450,10 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
   04 SUPER STRIKER starter with the screens in HTML/CSS; 05 starter = 04 finished; 06 starter = Space Shooter with
   screens; 07 dodge starter (new) with a rescue fiddle per STEP. Sound files and the sample ship GIFs in the example repo (`asset/`).
 - Starter fiddles to build, with their source saved in the deck folder (`<deck>/starter/`): 08, 09, 10, 11, 13, 14,
-  plus the blank complete-game starter for 15. Each needs a rescue fiddle per STEP.
+  plus the **blank complete-game starter for 14** (the default path, made in JSFiddle, source in `14-my-game-build/starter/`). Each needs a rescue fiddle per STEP. The optional duel (old 14) needs no starter now.
 - Deck 12: fresh real screenshots of GitHub Add file → Create new file, Commit changes, Settings → Pages,
   and the published page (check before class: Pages can take a minute or more to appear).
-- Classroom assignments named 「第 N 堂：<title>」; classes 15–17 can share one assignment for the final game.
+- Classroom assignments named 「第 N 堂：<title>」; classes 14 and 15 each have one: 「第 14 堂：我的遊戲 ①」, 「第 15 堂：我的遊戲 ②」.
 
 ## 7. Next steps
 
@@ -483,5 +481,6 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
 - 03 needs GitHub accounts: GitHub's terms require age 13+. Keep whatever the school decided (class account or
   parent's account) and say it in the 03 notes.
 - Public Pages links: use nicknames (no real names) in repo and file names? Recommended yes.
-- Class 14: two-player star grab, or an endless runner (difficulty curve) instead?
+- ~~Class 14: two-player star grab?~~ Decided 2026-12-22: class 14 and 15 are the final project; the duel is an optional extra.
+- Google Drawings on school Google accounts (class 14 sketch): check it opens and can be shared by link; the emoji text sketch is the fallback.
 - ~~Should the home page show the real class range for decks 02–04?~~ Solved by one deck per class.
