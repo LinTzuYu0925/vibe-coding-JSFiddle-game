@@ -396,7 +396,7 @@ Each card starts with the **AI focus**: the strand-A point the class teaches and
 ### 15 我的遊戲 ② 修好、發布、發表會 (`15-my-game-showcase`, 90 min)
 - AI focus: keep a fix conversation going (one bug per message; if the fix makes it worse roll back to the last good
   version index and say it differently); in the showcase say 「我決定……，AI 幫我寫……」.
-- Timeline: recap + partner's ⭐ 💡 and bug 5 · fix-conversation demo with a wrong fix and roll-back 12 · fix bugs 22 ·
+- Timeline: recap + partner's ⭐ 💡 and bug 5 · fix-conversation story (3-panel story drawn on the slide, no live demo, because the AI may fix the bug) and roll-back 12 · fix bugs 22 ·
   polish 8 · publish with the class-12 routine 15 · gallery 18 · showcase sentence + course recap + final link 10.
 - Publish: ask the AI to merge into one HTML file, ✏️ Edit `index.html` in the class-3 repo, Commit changes, open the Pages
   link on the iPad; nickname only. Check before class that shooter / dodge / football games merge cleanly (08–11 and 13 are tested in decks 12–13).

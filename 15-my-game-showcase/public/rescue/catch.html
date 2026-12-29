@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的遊戲</title>
+  <style>
+/* ===== CSS 窗格 ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: #10182b;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+#game {
+  position: relative;
+  width: min(100%, 560px);
+  background: #17243a;
+  border: 3px solid #344968;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px #0008;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #10233c, #1e4260);
+}
+.brand { font-size: 21px; font-weight: 900; color: #ffd43b; }
+.stat { font-weight: bold; color: #c8d8ef; }
+.stat b { color: #ffe45e; font-size: 22px; }
+
+/* 遊戲區：你的遊戲畫在這裡（寬 560、高 360） */
+#play {
+  position: relative;
+  height: 360px;
+  background: #0d1626;
+  overflow: hidden;
+}
+
+/* 開始／勝利／失敗畫面：蓋在遊戲區上面 */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 20px;
+}
+.screen h1 { margin: 0; font-size: 34px; }
+.screen p { margin: 0; font-size: 19px; }
+.screen button {
+  font: inherit;
+  font-size: 22px;
+  font-weight: 900;
+  padding: 8px 26px;
+  border: 3px solid #000;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000;
+}
+.screen.start { background: #1b3a78ee; }   /* 開始 = 藍 */
+.screen.win   { background: #9a5b12ee; }   /* 勝利 = 橘 */
+.screen.lose  { background: #7a1d27ee; }   /* 失敗 = 紅 */
+.screen.start button { background: #6ea8ff; }
+.screen.win button   { background: #ffa94d; }
+.screen.lose button  { background: #ff5e6c; }
+.hidden { display: none; }
+  </style>
+</head>
+<body>
+<!-- ===== HTML 窗格 ===== -->
+<div id="game">
+  <div class="topbar">
+    <span class="brand" id="title">我的遊戲</span>
+    <span class="stat">分數 <b id="score">0</b></span>
+    <span class="stat">命 <b id="lives">3</b></span>
+  </div>
+
+  <div id="play">
+    <!-- 遊戲區：你的遊戲畫在這裡 -->
+  </div>
+
+  <div class="screen start" id="startScreen">
+    <h1 id="startTitle">我的遊戲</h1>
+    <p id="startText">按下開始，就能玩！</p>
+    <button id="startBtn">▶ 開始</button>
+  </div>
+  <div class="screen win hidden" id="winScreen">
+    <h1>🏆 你贏了！</h1>
+    <p id="winText">太棒了！</p>
+    <button class="againBtn">再玩一次</button>
+  </div>
+  <div class="screen lose hidden" id="loseScreen">
+    <h1>💥 遊戲結束</h1>
+    <p id="loseText">再試一次！</p>
+    <button class="againBtn">再玩一次</button>
+  </div>
+</div>
+
+<script>
+/* ===== JavaScript 窗格 ===== */
+// 我的遊戲：救援 1（空白完整遊戲＋一個小玩法：太空貓接星星）
+// 左右鍵移動 🐱，接到 ⭐ +1 分，碰到 🪨 少一條命；接到 10 顆星星就贏，命用完就輸。
+
+const play = document.getElementById("play");            // 遊戲區（寬 560、高 360）
+const scoreText = document.getElementById("score");      // 分數
+const livesText = document.getElementById("lives");      // 命
+
+const goal = 10;           // 接到幾顆星星就贏
+const startLives = 3;      // 一開始有幾條命
+const fallSpeed = 2.2;     // 東西掉下來的速度
+
+let score = 0;
+let lives = startLives;
+let playing = false;
+let catX = 260;            // 貓的位置（左右）
+let items = [];            // 掉下來的東西：{ el, x, y, kind }
+let keys = {};
+let timer = 0;
+let spawnTick = 0;
+
+const cat = document.createElement("div");
+cat.textContent = "🐱";
+cat.style.cssText = "position:absolute;bottom:6px;font-size:42px;line-height:1;width:44px;text-align:center";
+play.appendChild(cat);
+
+function showScreen(name) {
+  document.getElementById("startScreen").classList.toggle("hidden", name !== "start");
+  document.getElementById("winScreen").classList.toggle("hidden", name !== "win");
+  document.getElementById("loseScreen").classList.toggle("hidden", name !== "lose");
+}
+
+function updateScoreboard() {
+  scoreText.textContent = score;
+  livesText.textContent = lives;
+}
+
+function spawn() {
+  const kind = Math.random() < 0.7 ? "star" : "rock";
+  const el = document.createElement("div");
+  el.textContent = kind === "star" ? "⭐" : "🪨";
+  el.style.cssText = "position:absolute;font-size:32px;line-height:1;width:36px;text-align:center";
+  const x = Math.random() * (560 - 36);
+  el.style.left = x + "px";
+  play.appendChild(el);
+  items.push({ el, x, y: -36, kind });
+}
+
+function loop() {
+  if (!playing) return;
+  if (keys["ArrowLeft"]) catX -= 6;
+  if (keys["ArrowRight"]) catX += 6;
+  catX = Math.max(0, Math.min(560 - 44, catX));
+  cat.style.left = catX + "px";
+
+  spawnTick++;
+  if (spawnTick % 40 === 0) spawn();
+
+  for (const it of items) {
+    it.y += fallSpeed;
+    it.el.style.top = it.y + "px";
+    const hit = it.y > 360 - 50 && it.y < 360 - 6 && Math.abs(it.x + 18 - (catX + 22)) < 32;
+    if (hit) {
+      if (it.kind === "star") score += 1;
+      else lives -= 1;
+      it.dead = true;
+      updateScoreboard();
+    } else if (it.y > 360) {
+      it.dead = true;
+    }
+  }
+  items.filter(it => it.dead).forEach(it => it.el.remove());
+  items = items.filter(it => !it.dead);
+
+  if (score >= goal) return endGame(true);
+  if (lives <= 0) return endGame(false);
+  timer = requestAnimationFrame(loop);
+}
+
+function startGame() {
+  items.forEach(it => it.el.remove());
+  items = [];
+  score = 0;
+  lives = startLives;
+  spawnTick = 0;
+  catX = 260;
+  playing = true;
+  updateScoreboard();
+  showScreen("play");
+  cancelAnimationFrame(timer);
+  timer = requestAnimationFrame(loop);
+}
+
+function endGame(won) {
+  playing = false;
+  document.getElementById("winText").textContent = "你接到了 " + score + " 顆星星！";
+  document.getElementById("loseText").textContent = "石頭太多了，只接到 " + score + " 顆";
+  showScreen(won ? "win" : "lose");
+}
+
+document.addEventListener("keydown", e => { keys[e.key] = true; if (e.key.startsWith("Arrow")) e.preventDefault(); });
+document.addEventListener("keyup", e => { keys[e.key] = false; });
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.querySelectorAll(".againBtn").forEach(btn => btn.addEventListener("click", startGame));
+// iPad：按住遊戲區的左半邊往左、右半邊往右
+function holdSide(e) {
+  const box = play.getBoundingClientRect();
+  const left = e.clientX - box.left < box.width / 2;
+  keys["ArrowLeft"] = left;
+  keys["ArrowRight"] = !left;
+}
+function letGo() { keys["ArrowLeft"] = false; keys["ArrowRight"] = false; }
+play.style.touchAction = "none";
+play.addEventListener("pointerdown", holdSide);
+window.addEventListener("pointerup", letGo);
+window.addEventListener("pointercancel", letGo);
+showScreen("start");
+</script>
+</body>
+</html>
